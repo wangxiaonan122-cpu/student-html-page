@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>獐子岛财务造假案例 - 会计职业道德规范教学</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a6fb0;
+            --secondary: #5cb85c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --accent: #ffc107;
+            --danger: #dc3545;
+            --warning: #ff9800;
+            --info: #17a2b8;
+            --success: #28a745;
+            --regtech: #6a1b9a;
+            --law: #b71c1c;
+            --newquality: #00695c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body { background-color: #f0f8ff; color: var(--dark); line-height: 1.7; font-size: 18px; }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #0d4d8c);
+            color: white; padding: 2.5rem 0; text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); position: relative; overflow: hidden;
+        }
+        header::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path d="M30,50 Q50,30 70,50 Q50,70 30,50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>'); background-size:120px; opacity:0.3; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        h1 { font-size: 3rem; margin-bottom: 1rem; position: relative; z-index: 1; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .subtitle { font-size: 1.5rem; opacity: 0.9; position: relative; z-index: 1; margin-bottom: 1.5rem; }
+        .header-quote { font-style: italic; max-width: 800px; margin: 0 auto; background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 8px; position: relative; z-index: 1; font-size: 1.2rem; }
+
+        nav { background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .nav-container { display: flex; justify-content: center; padding: 0; flex-wrap: wrap; }
+        .nav-item { padding: 1.2rem 1.5rem; cursor: pointer; transition: all 0.3s ease; font-weight: 600; border-bottom: 4px solid transparent; font-size: 1rem; display: flex; align-items: center; }
+        .nav-item i { margin-right: 8px; }
+        .nav-item:hover, .nav-item.active { background-color: #f8f9fa; border-bottom: 4px solid var(--primary); color: var(--primary); }
+
+        section { padding: 4rem 0; scroll-margin-top: 70px; }
+        .section-title { text-align: center; margin-bottom: 3rem; color: var(--primary); position: relative; font-size: 2.2rem; }
+        .section-title::after { content:""; display:block; width:100px; height:5px; background-color:var(--accent); margin:0.8rem auto; border-radius:3px; }
+        .section-subtitle { text-align: center; margin-bottom: 2rem; color: var(--dark); font-size: 1.4rem; font-weight: 600; }
+
+        .card { background: white; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); padding: 2.5rem; margin-bottom: 2.5rem; transition: transform 0.3s ease, box-shadow 0.3s ease; border-left: 5px solid var(--primary); }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(0,0,0,0.12); }
+        .card h3 { color: var(--primary); margin-bottom: 1.5rem; font-size: 1.8rem; display: flex; align-items: center; }
+        .card h3 i { margin-right: 10px; }
+
+        .timeline { position: relative; max-width: 1000px; margin: 0 auto; }
+        .timeline::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:6px; background:linear-gradient(to bottom, var(--primary), var(--secondary)); transform:translateX(-50%); border-radius:3px; }
+        .timeline-item { position: relative; margin-bottom: 4rem; width: 100%; }
+        .timeline-content { position: relative; width: 45%; padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-top: 4px solid var(--primary); }
+        .timeline-item:nth-child(odd) .timeline-content { left: 0; }
+        .timeline-item:nth-child(even) .timeline-content { left: 55%; }
+        .timeline-content::after { content:''; position:absolute; top:25px; width:20px; height:20px; background-color:white; transform:rotate(45deg); z-index:-1; }
+        .timeline-item:nth-child(odd) .timeline-content::after { right:-10px; }
+        .timeline-item:nth-child(even) .timeline-content::after { left:-10px; }
+        .timeline-date { font-weight: bold; color: var(--primary); margin-bottom: 0.8rem; font-size: 1.3rem; display: flex; align-items: center; }
+        .timeline-date i { margin-right: 8px; }
+
+        .method-card { display: flex; align-items: flex-start; margin-bottom: 2.5rem; background: #f8f9fa; padding: 1.5rem; border-radius: 10px; transition: all 0.3s ease; }
+        .method-card:hover { background: #e9ecef; transform: translateX(5px); }
+        .method-icon { flex: 0 0 70px; height: 70px; background: linear-gradient(135deg, var(--primary), #0d4d8c); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; margin-right: 1.5rem; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .method-content h4 { color: var(--primary); margin-bottom: 0.8rem; font-size: 1.5rem; }
+
+        .interactive-question { background: linear-gradient(135deg, #e8f4fd, #d1ecf1); border-left: 6px solid var(--primary); padding: 2rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .interactive-question p { font-size: 1.3rem; margin-bottom: 1.5rem; font-weight: 600; }
+        .answer { display: none; background-color: #f8f9fa; padding: 2rem; margin-top: 1.5rem; border-radius: 10px; border-left: 4px solid var(--secondary); box-shadow: 0 3px 8px rgba(0,0,0,0.05); }
+
+        .btn { display: inline-block; background: linear-gradient(135deg, var(--primary), #0d4d8c); color: white; padding: 0.9rem 1.8rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; font-size: 1.1rem; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+        .btn-secondary { background: linear-gradient(135deg, var(--secondary), #449d44); }
+
+        .highlight-sublime {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 8px solid #ff6f00;
+            padding: 1.8rem 2rem; margin: 2rem 0; border-radius: 0 14px 14px 0;
+            box-shadow: 0 6px 20px rgba(230,81,0,0.15);
+        }
+        .highlight-sublime h4 { font-size: 1.5rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px; }
+        .highlight-sublime.regtech { background:linear-gradient(135deg,#f3e5f5,#e1bee7); border-left-color:#6a1b9a; }
+        .highlight-sublime.regtech h4 { color:#4a148c; }
+        .highlight-sublime.law { background:linear-gradient(135deg,#ffebee,#ef9a9a); border-left-color:#b71c1c; }
+        .highlight-sublime.law h4 { color:#b71c1c; }
+        .highlight-sublime.newquality { background:linear-gradient(135deg,#e0f2f1,#b2dfdb); border-left-color:#00695c; }
+        .highlight-sublime.newquality h4 { color:#004d40; }
+
+        .conclusion-box { background: linear-gradient(135deg, var(--primary), #0d4d8c); color: white; padding: 3rem; border-radius: 15px; text-align: center; margin-top: 2.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        .conclusion-box h3 { color: white; }
+        .ethics-principles { display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 3rem; }
+        .principle { flex: 0 0 48%; background: white; padding: 2.5rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 6px 15px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s ease; border-top: 5px solid var(--primary); }
+        .principle:hover { transform: translateY(-8px); }
+        .principle h3 { color: var(--primary); margin-bottom: 1.5rem; font-size: 1.7rem; }
+        .principle i { font-size: 2.5rem; color: var(--primary); margin-bottom: 1.5rem; }
+        footer { background: linear-gradient(135deg, var(--dark), #1d2124); color: white; text-align: center; padding: 3rem 0; margin-top: 4rem; }
+        .scallop-img { width: 100%; max-width: 400px; display: block; margin: 1.5rem auto; border-radius: 10px; box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
+        .stats-container { display: flex; justify-content: space-around; flex-wrap: wrap; margin: 2rem 0; }
+        .stat-card { flex: 0 0 30%; background: white; padding: 2rem; border-radius: 10px; text-align: center; margin-bottom: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-top: 4px solid var(--warning); }
+        .stat-number { font-size: 2.5rem; font-weight: bold; color: var(--primary); margin-bottom: 0.5rem; }
+        .stat-label { font-size: 1.2rem; color: var(--dark); }
+
+        .quiz-container { background: white; border-radius: 12px; padding: 2.5rem; margin: 2.5rem 0; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+        .quiz-question { font-size: 1.4rem; margin-bottom: 1.5rem; font-weight: 600; color: var(--primary); }
+        .quiz-options { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+        .quiz-option { padding: 1.2rem; background: #f8f9fa; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; border-left: 4px solid transparent; display: flex; align-items: center; }
+        .quiz-option:hover { background: #e9ecef; border-left: 4px solid var(--primary); }
+        .quiz-option.selected { background: #e8f4fd; border-left: 4px solid var(--primary); }
+        .quiz-option-letter { display: inline-block; width: 30px; height: 30px; background: var(--primary); color: white; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 15px; font-weight: bold; }
+        .quiz-feedback { display: none; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem; font-weight: 600; }
+        .quiz-feedback.correct { background: #d4edda; color: #155724; border-left: 4px solid var(--success); }
+        .quiz-feedback.incorrect { background: #f8d7da; color: #721c24; border-left: 4px solid var(--danger); }
+        .quiz-score { text-align: center; margin: 2rem 0; font-size: 1.3rem; font-weight: bold; color: var(--primary); }
+        .quiz-results { display: none; background: #f8f9fa; padding: 2rem; border-radius: 10px; margin-top: 2rem; border-left: 4px solid var(--primary); }
+        .quiz-results h4 { color: var(--primary); margin-bottom: 1rem; font-size: 1.5rem; }
+        .quiz-results ul { padding-left: 1.5rem; }
+        .quiz-results li { margin-bottom: 0.8rem; }
+
+        .sandbox-area { display: flex; gap: 30px; align-items: flex-start; margin-top: 1.5rem; }
+        .sandbox-col { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+        .sandbox-col-label { text-align: center; font-weight: 700; font-size: 1.1rem; letter-spacing: 2px; padding: 10px 0; border-bottom: 3px solid; margin-bottom: 6px; }
+        .sandbox-col-label.obstacle { color: #b71c1c; border-color: #ef9a9a; }
+        .sandbox-col-label.tool { color: #1b5e20; border-color: #a5d6a7; }
+        .sandbox-card { background: white; border-radius: 12px; padding: 16px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #e0e0e0; min-height: 90px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; font-size: 0.9rem; line-height: 1.4; }
+        .sandbox-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
+        .sandbox-card.selected { border-color: var(--accent)!important; box-shadow: 0 0 20px rgba(255,193,7,0.5)!important; background: #fffde7!important; }
+        .sandbox-card.matched { background: #e8f5e9!important; border-color: #66bb6a!important; cursor: default; opacity: 0.8; }
+        .sandbox-card.obstacle-card { border-left: 5px solid #ef5350; }
+        .sandbox-card.tool-card { border-left: 5px solid #66bb6a; }
+        .sandbox-status { text-align: center; margin-top: 16px; font-weight: 700; color: var(--primary); }
+        .highlight-box { background: linear-gradient(135deg, #fff3cd, #ffeaa7); border-left: 6px solid var(--warning); padding: 2rem; margin: 2rem 0; border-radius: 0 10px 10px 0; }
+        .highlight-box h4 { color: #856404; margin-bottom: 1rem; font-size: 1.5rem; }
+
+        @media (max-width: 768px) {
+            body { font-size: 16px; }
+            h1 { font-size: 2.2rem; } .section-title { font-size: 1.8rem; }
+            .timeline::before { left: 30px; } .timeline-content { width: calc(100% - 80px); left: 80px !important; } .timeline-content::after { left: -10px !important; right: auto !important; }
+            .method-card { flex-direction: column; text-align: center; } .method-icon { margin-right: 0; margin-bottom: 1rem; }
+            .ethics-principles { flex-direction: column; } .principle { flex: 0 0 100%; }
+            .stats-container { flex-direction: column; } .stat-card { flex: 0 0 100%; }
+            .nav-item { padding: 1rem 1rem; font-size: 0.9rem; }
+            .sandbox-area { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-water"></i> 獐子岛财务造假案例剖析</h1>
+            <p class="subtitle">会计职业道德规范教学案例</p>
+            <div class="header-quote"><i class="fas fa-quote-left"></i> 坚持诚信，守法奉公；坚持准则，守责敬业 <i class="fas fa-quote-right"></i></div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container nav-container">
+            <div class="nav-item active" data-target="introduction"><i class="fas fa-info-circle"></i> 案例背景</div>
+            <div class="nav-item" data-target="timeline"><i class="fas fa-history"></i> 造假时间线</div>
+            <div class="nav-item" data-target="methods"><i class="fas fa-search"></i> 造假手段</div>
+            <div class="nav-item" data-target="responses"><i class="fas fa-gavel"></i> 应对措施</div>
+            <div class="nav-item" data-target="summary"><i class="fas fa-chalkboard-teacher"></i> 案例总结</div>
+            <div class="nav-item" data-target="sandbox"><i class="fas fa-eye"></i> 火眼金睛</div>
+            <div class="nav-item" data-target="interactive"><i class="fas fa-puzzle-piece"></i> 互动问答</div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- 案例背景 -->
+        <section id="introduction">
+            <h2 class="section-title">案例背景</h2>
+            <div class="card">
+                <h3><i class="fas fa-building"></i> 獐子岛集团简介</h3>
+                <p>獐子岛集团股份有限公司是一家以水产养殖为主营业务的上市公司，主要产品包括虾夷扇贝、海参、鲍鱼等海产品。公司成立于1958年，2006年在深圳证券交易所上市，曾被誉为"海底银行"、"海上蓝筹"。</p>
+
+                <div class="interactive-question">
+                    <p><i class="fas fa-question-circle"></i> <strong>思考问题：</strong> 水产养殖类上市公司面临哪些特殊的财务核算挑战？</p>
+                    <button class="btn" onclick="toggleAnswer('answer1')">查看解析</button>
+                    <div id="answer1" class="answer">
+                        <p>水产养殖类上市公司面临的主要财务核算挑战包括：</p>
+                        <ul><li><strong>生物资产计量困难：</strong> 存货（如扇贝）在水下，难以准确盘点</li><li><strong>自然风险高：</strong> 受气候、水温、灾害等自然因素影响大</li><li><strong>成本核算复杂：</strong> 饲料、人工、海域使用费等成本分摊困难</li><li><strong>收入确认时点：</strong> 捕捞时间不确定，收入确认时点难以精确</li></ul>
+                    </div>
+                </div>
+
+                <img src="https://via.placeholder.com/600x300/1a6fb0/ffffff?text=虾夷扇贝" alt="虾夷扇贝" class="scallop-img">
+
+                <h3 style="margin-top:2rem;"><i class="fas fa-chart-line"></i> 最新进展（2022-2024年）</h3>
+                <div class="stats-container">
+                    <div class="stat-card"><div class="stat-number">95.72%</div><div class="stat-label">资产负债率</div></div>
+                    <div class="stat-card"><div class="stat-number">22亿</div><div class="stat-label">负债总额</div></div>
+                    <div class="stat-card"><div class="stat-number">国资入主</div><div class="stat-label">大连盐化集团控股</div></div>
+                </div>
+                <p>2022年，大连国企盐化集团通过司法拍卖成为獐子岛控股股东，公司实控人变更为大连市国资委。然而，即便经历重组，獐子岛财务状况依然堪忧，2024年再度预亏，预计归母净利润亏损240万元至480万元。</p>
+            </div>
+        </section>
+
+        <!-- 造假时间线 -->
+        <section id="timeline">
+            <h2 class="section-title">造假时间线与法律追责</h2>
+            <div class="timeline">
+                <div class="timeline-item"><div class="timeline-content"><div class="timeline-date"><i class="fas fa-calendar-alt"></i> 2014年10月</div><h3>第一次"扇贝跑路"</h3><p>獐子岛公告称因北黄海冷水团异动，公司105.64万亩海洋牧场遭遇灭顶之灾，虾夷扇贝绝收，导致公司巨亏11.89亿元。</p></div></div>
+                <div class="timeline-item"><div class="timeline-content"><div class="timeline-date"><i class="fas fa-calendar-alt"></i> 2018年1月</div><h3>第二次"扇贝饿死"</h3><p>獐子岛公告称因海洋灾害导致饵料短缺，扇贝越来越瘦，品质越来越差，最后饿死，导致2017年业绩由盈利转为巨亏7.23亿元。</p></div></div>
+                <div class="timeline-item"><div class="timeline-content"><div class="timeline-date"><i class="fas fa-calendar-alt"></i> 2019年11月</div><h3>第三次"扇贝死亡"</h3><p>獐子岛公告称底播虾夷扇贝出现大规模死亡，预计核销存货成本及计提存货跌价准备合计2.78亿元。</p></div></div>
+                <div class="timeline-item"><div class="timeline-content"><div class="timeline-date"><i class="fas fa-calendar-alt"></i> 2020年6月</div><h3>证监会处罚落地</h3><p>证监会认定獐子岛2016-2017年年度报告虚假记载，虚增利润，对獐子岛公司给予警告并处以60万元罚款，对相关责任人处以市场禁入等措施。</p></div></div>
+                <div class="timeline-item"><div class="timeline-content"><div class="timeline-date"><i class="fas fa-calendar-alt"></i> 2022-2023年</div><h3>刑事追责落地</h3><p>2022年10月一审宣判，2023年5月二审维持原判，原董事长吴厚刚以违规披露重要信息罪、诈骗罪、串通投标罪等数罪并罚，决定执行有期徒刑十五年，并处罚金92万元。</p></div></div>
+            </div>
+        </section>
+
+        <!-- 造假手段分析 -->
+        <section id="methods">
+            <h2 class="section-title">造假手段分析</h2>
+            <div class="card">
+                <h3><i class="fas fa-exclamation-triangle"></i> 主要造假手段</h3>
+                <div class="method-card"><div class="method-icon">1</div><div class="method-content"><h4>虚增存货成本</h4><p>通过虚增捕捞面积、虚报投苗量等方式，夸大存货成本，为后续"扇贝死亡"制造理由。</p></div></div>
+                <div class="method-card"><div class="method-icon">2</div><div class="method-content"><h4>操纵盘点结果</h4><p>利用扇贝在水下难以精确盘点的特点，选择性捕捞和报告，人为操纵盘点结果。</p></div></div>
+                <div class="method-card"><div class="method-icon">3</div><div class="method-content"><h4>利用自然灾害借口</h4><p>多次以"冷水团"、"饵料短缺"等自然灾害为由，掩盖实际经营问题和财务造假。</p></div></div>
+                <div class="method-card"><div class="method-icon">4</div><div class="method-content"><h4>跨期调节利润</h4><p>通过在不同会计期间调节成本和收入，实现利润的跨期转移，满足业绩对赌或避免ST。</p></div></div>
+
+                <div class="highlight-sublime regtech">
+                    <h4><i class="fas fa-satellite"></i> 【案例思考】监管科技（RegTech）的实战应用</h4>
+                    <p><strong>调查细节：</strong>证监会运用<strong style="font-size:1.2rem;">卫星定位技术</strong>，还原采捕船真实航行轨迹，发现账面记录与实际情况严重不符。这一技术手段成为突破案件的关键。</p>
+                    <p style="margin-top:10px;"><strong style="color:#6a1b9a;">📊 案例启示：</strong>这就是<strong style="font-size:1.15rem;">“监管科技（RegTech）”</strong>的典型应用，体现了会计审计正向<strong style="font-size:1.15rem;">“大数据+人工智能+卫星遥感”</strong>方向转型。未来的会计人才不仅要懂账本，更要懂数据技术。</p>
+                </div>
+
+                <div class="highlight-sublime law">
+                    <h4><i class="fas fa-gavel"></i> 【案例思考】从行政处罚到刑事追责——法律高压线</h4>
+                    <p><strong>判决结果：</strong>原董事长吴厚刚以违规披露重要信息罪、诈骗罪、串通投标罪等<strong style="font-size:1.2rem;">数罪并罚，决定执行有期徒刑十五年</strong>，并处罚金92万元。</p>
+                    <p style="margin-top:10px;"><strong style="color:#b71c1c;">⚖️ 案例启示：</strong>此案标志着我国资本市场监管从过去的<strong style="font-size:1.15rem;">行政处罚为主</strong>发展到现在的<strong style="font-size:1.15rem;">刑事犯罪全面追责</strong>。会计职业道德不仅是<strong style="font-size:1.15rem;">“道德红线”</strong>，更是<strong style="font-size:1.15rem;">“法律高压线”</strong>，触碰即可能面临牢狱之灾。</p>
+                </div>
+
+                <div class="highlight-sublime newquality">
+                    <h4><i class="fas fa-microchip"></i> 【案例思考】新质生产力与会计审计转型</h4>
+                    <p>传统的“人海战术”盘点已经落后，<strong style="font-size:1.2rem;">“卫星+大数据”的审计模式是未来的方向。</strong></p>
+                    <p style="margin-top:10px;"><strong style="color:#004d40;">🚀 案例启示：</strong>随着<strong style="font-size:1.15rem;">新质生产力</strong>的发展，会计行业正在发生深刻变革。未来的会计师不仅是记账员，更是<strong style="font-size:1.15rem;">数据分析师、风险预警师</strong>。掌握大数据、人工智能、遥感等新技术，将成为会计人才的核心竞争力。</p>
+                </div>
+
+                <div class="interactive-question">
+                    <p><i class="fas fa-question-circle"></i> <strong>思考问题：</strong> 作为会计师，如何识别和防范类似獐子岛的财务造假？</p>
+                    <button class="btn" onclick="toggleAnswer('answer2')">查看解析</button>
+                    <div id="answer2" class="answer"><p>识别和防范类似财务造假的方法：</p><ul><li><strong>加强存货监盘：</strong> 对特殊存货（如水产品）采用专家协助、技术手段等方式加强监盘</li><li><strong>分析异常波动：</strong> 关注与行业趋势不符的财务数据异常波动</li><li><strong>核实业务实质：</strong> 深入了解企业业务模式，核实业务数据的合理性</li><li><strong>关注关联交易：</strong> 警惕通过关联交易操纵利润的行为</li><li><strong>保持职业怀疑：</strong> 对管理层解释保持合理怀疑，获取充分适当审计证据</li></ul></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 应对措施 -->
+        <section id="responses">
+            <h2 class="section-title">应对措施与监管处罚</h2>
+            <div class="card">
+                <h3><i class="fas fa-balance-scale"></i> 监管机构的应对措施</h3>
+                <ul><li><strong>立案调查：</strong> 证监会对獐子岛立案调查，运用卫星定位等技术手段还原其采捕船真实航行轨迹</li><li><strong>行政处罚：</strong> 对獐子岛公司处以60万元罚款，对时任董事长、总经理等主要责任人处以市场禁入等措施</li><li><strong>刑事追责：</strong> 2023年5月，辽宁省高院二审裁定，对原董事长吴厚刚以违规披露重要信息罪、诈骗罪、串通投标罪等数罪并罚，决定执行有期徒刑十五年</li><li><strong>制度完善：</strong> 修订上市公司信息披露管理办法，加强对特殊行业公司的监管</li></ul>
+                <h3 style="margin-top:2.5rem;"><i class="fas fa-tools"></i> 公司内部整改措施</h3>
+                <ul><li>改组董事会和管理层</li><li>引入第三方机构对存货进行监督盘点</li><li>加强内部控制制度建设</li><li>优化业务结构，降低对单一产品的依赖</li></ul>
+                <div class="highlight-box"><h4><i class="fas fa-chart-bar"></i> 监管趋势变化</h4><p>此案反映了我国资本市场监管的明显趋势：从过去的行政处罚发展到现在的刑事犯罪全面追责，传递出"零容忍"的明确信号，形成有力震慑。</p></div>
+            </div>
+        </section>
+
+        <!-- 案例总结 -->
+        <section id="summary">
+            <h2 class="section-title">案例总结与启示</h2>
+            <div class="card">
+                <h3><i class="fas fa-book"></i> 主要教训</h3>
+                <ul><li>生物资产审计难度大，需要更有效的监管和审计方法</li><li>上市公司治理结构不完善容易导致财务造假</li><li>诚信缺失对企业和市场的破坏性极大</li><li>监管科技的应用对识别财务造假越来越重要</li></ul>
+                <div class="conclusion-box">
+                    <h3><i class="fas fa-graduation-cap"></i> 会计职业道德的核心启示</h3>
+                    <p>獐子岛案例深刻警示我们：会计人员必须坚守职业道德底线，坚持诚信原则，遵守法律法规，严格按照会计准则处理业务。</p>
+                </div>
+                <div class="ethics-principles">
+                    <div class="principle"><i class="fas fa-handshake"></i><h3>坚持诚信，守法奉公</h3><p>会计人员应当以诚信为本，依法办事，客观公正，不参与任何形式的财务造假，维护会计信息的真实性和可靠性。</p></div>
+                    <div class="principle"><i class="fas fa-clipboard-check"></i><h3>坚持准则，守责敬业</h3><p>会计人员应当严格遵守会计准则和会计制度，勤勉尽责，不断提高专业能力，为信息使用者提供高质量的会计信息。</p></div>
+                </div>
+                <div class="highlight-box"><h4><i class="fas fa-user-graduate"></i> 对会计学子的特别启示</h4><p>作为未来会计行业的从业者，獐子岛案例提醒我们：</p><ul><li><strong>职业道德不是空话</strong>，而是职业生涯的"护身符"</li><li><strong>技术发展正在改变审计手段</strong>，卫星定位、大数据分析成为发现财务造假的新工具</li><li><strong>法律追责日趋严格</strong>，从过去的行政处罚发展到现在的刑事犯罪全面追责</li></ul></div>
+            </div>
+        </section>
+
+        <!-- 火眼金睛 决策沙盘 -->
+        <section id="sandbox">
+            <h2 class="section-title">火眼金睛 · 决策沙盘</h2>
+            <div class="card">
+                <h3><i class="fas fa-eye"></i> 障眼法 vs 照妖镜</h3>
+                <p style="margin-bottom:1.5rem;">左边是獐子岛使用的<strong style="color:#b71c1c;">“障眼法”</strong>（造假手段），右边是我们会计人手中的<strong style="color:#1b5e20;">“照妖镜”</strong>（识破方法）。</p>
+
+                <div class="sandbox-area" id="sandboxArea">
+                    <div class="sandbox-col" id="obstacleCol">
+                        <div class="sandbox-col-label obstacle"><i class="fas fa-mask"></i> 🕵️ 障眼法</div>
+                    </div>
+                    <div class="sandbox-col" id="toolCol">
+                        <div class="sandbox-col-label tool"><i class="fas fa-search"></i> 🔍 照妖镜</div>
+                    </div>
+                </div>
+                <div class="sandbox-status" id="sandboxStatus">📋 请先点击左侧障眼法，再点击右侧对应的照妖镜</div>
+                <button class="btn btn-secondary" id="btnResetSandbox" style="margin-top:16px;">🔄 重新配对</button>
+            </div>
+        </section>
+
+        <!-- 互动问答 -->
+        <section id="interactive">
+            <h2 class="section-title">互动问答</h2>
+            <div class="card">
+                <h3><i class="fas fa-puzzle-piece"></i> 案例思考题</h3>
+                <div class="interactive-question"><p><i class="fas fa-question-circle"></i> <strong>问题1：</strong> 如果你是獐子岛的财务人员，面对管理层要求配合财务造假的压力，你会如何应对？</p><button class="btn" onclick="toggleAnswer('answer3')">参考答案</button><div id="answer3" class="answer"><p>作为财务人员，面对这种情况应当：</p><ul><li><strong>坚守职业道德底线</strong>，明确拒绝参与财务造假</li><li><strong>向管理层说明财务造假的严重后果和法律风险</strong></li><li><strong>保留相关证据</strong>，必要时向公司监事会、审计委员会或监管部门反映</li><li><strong>如无法改变局面，应考虑辞职</strong>并依法向有关部门举报</li></ul></div></div>
+                <div class="interactive-question"><p><i class="fas fa-question-circle"></i> <strong>问题2：</strong> 从獐子岛案例看，如何完善农业类上市公司的财务报告制度？</p><button class="btn" onclick="toggleAnswer('answer4')">参考答案</button><div id="answer4" class="answer"><p>完善农业类上市公司财务报告制度的建议：</p><ul><li><strong>制定针对生物资产的特殊审计指引</strong>和会计准则实施细则</li><li><strong>引入第三方专业机构</strong>参与存货盘点和价值评估</li><li><strong>应用现代技术</strong>（如卫星遥感、无人机等）辅助审计</li><li><strong>加强农业类上市公司信息披露要求</strong>，提高透明度</li><li><strong>建立农业类上市公司风险预警机制</strong></li></ul></div></div>
+
+                <div class="quiz-container">
+                    <h3><i class="fas fa-tasks"></i> 知识小测验</h3>
+                    <p style="margin-bottom:1.5rem;">请回答以下与獐子岛案例相关的选择题：</p>
+
+                    <div class="quiz-question">1. 獐子岛财务造假案例中，证监会使用了哪种技术手段来还原真相？</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q1')"><span class="quiz-option-letter">A</span>人工智能分析</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q1')"><span class="quiz-option-letter">B</span>卫星定位技术</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q1')"><span class="quiz-option-letter">C</span>区块链技术</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q1')"><span class="quiz-option-letter">D</span>大数据挖掘</div>
+                    </div>
+                    <div class="quiz-question">2. 獐子岛第一次"扇贝跑路"发生在哪一年？</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q2')"><span class="quiz-option-letter">A</span>2014年</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q2')"><span class="quiz-option-letter">B</span>2016年</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q2')"><span class="quiz-option-letter">C</span>2018年</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q2')"><span class="quiz-option-letter">D</span>2020年</div>
+                    </div>
+                    <div class="quiz-question">3. 以下哪项不是獐子岛财务造假的手段？</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q3')"><span class="quiz-option-letter">A</span>虚增存货成本</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q3')"><span class="quiz-option-letter">B</span>操纵盘点结果</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q3')"><span class="quiz-option-letter">C</span>利用自然灾害借口</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q3')"><span class="quiz-option-letter">D</span>虚构海外客户</div>
+                    </div>
+                    <div class="quiz-question">4. 原獐子岛董事长吴厚刚最终被判处有期徒刑多少年？</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q4')"><span class="quiz-option-letter">A</span>5年</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q4')"><span class="quiz-option-letter">B</span>10年</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q4')"><span class="quiz-option-letter">C</span>15年</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q4')"><span class="quiz-option-letter">D</span>20年</div>
+                    </div>
+                    <div class="quiz-question">5. 獐子岛事件反映了资本市场监管的哪种趋势？</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q5')"><span class="quiz-option-letter">A</span>从行政处罚转向刑事追责</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q5')"><span class="quiz-option-letter">B</span>从刑事追责转向行政处罚</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q5')"><span class="quiz-option-letter">C</span>监管力度逐渐减弱</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q5')"><span class="quiz-option-letter">D</span>对农业企业监管放松</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="checkAllAnswers()">提交答案</button>
+                    <div class="quiz-score" id="score-display"></div>
+                    <div class="quiz-results" id="quiz-results">
+                        <h4><i class="fas fa-clipboard-check"></i> 答案解析</h4>
+                        <ul><li><strong>题目1：</strong> B。证监会运用卫星定位技术还原采捕船真实航行轨迹。</li><li><strong>题目2：</strong> A。第一次发生在2014年。</li><li><strong>题目3：</strong> D。獐子岛未虚构海外客户。</li><li><strong>题目4：</strong> C。有期徒刑15年。</li><li><strong>题目5：</strong> A。从行政处罚转向刑事追责的"零容忍"趋势。</li></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><i class="fas fa-book"></i> 会计职业道德规范教学案例 - 獐子岛财务造假事件剖析</p>
+            <p><i class="fas fa-users"></i> 授课对象：会计学专业大二学生</p>
+            <p style="margin-top:1.5rem;font-size:1rem;opacity:0.8;"><i class="fas fa-info-circle"></i> 本案例仅供教学使用，数据来源于公开信息</p>
+        </div>
+    </footer>
+
+    <script>
+        // 导航滚动
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(this.getAttribute('data-target')).scrollIntoView({ behavior:'smooth' });
+            });
+        });
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            document.querySelectorAll('.nav-item').forEach(item => {
+                const target = document.getElementById(item.getAttribute('data-target'));
+                if (target && window.scrollY + 150 >= target.offsetTop && window.scrollY + 150 < target.offsetTop + target.offsetHeight) {
+                    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // 互动问答切换
+        function toggleAnswer(id) {
+            const ans = document.getElementById(id);
+            ans.style.display = (ans.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // 测验逻辑
+        const correctAnswers = { q1:'B', q2:'A', q3:'D', q4:'C', q5:'A' };
+        function selectOption(el, qId) {
+            el.parentElement.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            el.setAttribute('data-selected', 'true');
+        }
+        function checkAllAnswers() {
+            let score = 0; const total = Object.keys(correctAnswers).length;
+            for (let i = 1; i <= total; i++) {
+                const qId = 'q' + i;
+                const sel = document.querySelector(`.quiz-option[data-selected="true"][onclick*="${qId}"]`);
+                if (sel) {
+                    const letter = sel.querySelector('.quiz-option-letter').textContent;
+                    if (letter === correctAnswers[qId]) {
+                        score++; sel.style.borderLeft='4px solid var(--success)'; sel.style.background='#d4edda';
+                    } else {
+                        sel.style.borderLeft='4px solid var(--danger)'; sel.style.background='#f8d7da';
+                    }
+                }
+            }
+            document.getElementById('score-display').textContent = `您的得分：${score}/${total}`;
+            document.getElementById('quiz-results').style.display = 'block';
+            document.getElementById('quiz-results').scrollIntoView({ behavior:'smooth', block:'nearest' });
+        }
+
+        // 火眼金睛沙盘
+        (function() {
+            const sandboxData = [
+                { id:0, obstacle:'利用生物资产（扇贝）在水下难以实盘的特点，虚构存货数量', tool:'卫星遥感 + 采捕船轨迹分析', detail:'证监会使用卫星定位技术还原采捕船真实航行轨迹，发现账面记录与实际严重不符。' },
+                { id:1, obstacle:'以“冷水团”“饵料短缺”等自然灾害为由掩盖亏损', tool:'气象水文数据 + 历史水温模型交叉验证', detail:'调取国家海洋环境预报中心数据，比对公司公告的水文描述，发现造假年份并无异常冷水团。' },
+                { id:2, obstacle:'跨期调节利润：在盈利年份多计成本，亏损年份转回', tool:'各期存货计价与成本结转勾稽检查', detail:'比对历年投苗记录、捕捞记录与成本结转凭证，发现存货成本在不同年度间的异常腾挪。' },
+                { id:3, obstacle:'选择性捕捞盘点：只在扇贝密集区抽样，推高整体估值', tool:'随机抽样 + 北斗定位轨迹强制上报', detail:'要求采用网格化随机抽样法，并将采捕船北斗定位数据实时上传，杜绝选择性盘点。' }
+            ];
+
+            let selectedObstacleId = null;
+            let matchedSandboxPairs = new Set();
+            let matchedToolIds = new Set();
+
+            const obstacleCol = document.getElementById('obstacleCol');
+            const toolCol = document.getElementById('toolCol');
+            const sandboxStatus = document.getElementById('sandboxStatus');
+            const btnResetSandbox = document.getElementById('btnResetSandbox');
+
+            function shuffle(arr) { const s = [...arr]; for(let i=s.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s[i],s[j]]=[s[j],s[i]];} return s; }
+
+            function buildSandbox() {
+                obstacleCol.querySelectorAll('.sandbox-card').forEach(e => e.remove());
+                toolCol.querySelectorAll('.sandbox-card').forEach(e => e.remove());
+                selectedObstacleId = null;
+                matchedSandboxPairs.clear();
+                matchedToolIds.clear();
+
+                sandboxData.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'sandbox-card obstacle-card';
+                    card.dataset.pairId = item.id;
+                    card.textContent = item.obstacle;
+                    card.addEventListener('click', () => onObstacleClick(item.id, card));
+                    obstacleCol.appendChild(card);
+                });
+
+                const shuffledTools = shuffle(sandboxData);
+                shuffledTools.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'sandbox-card tool-card';
+                    card.dataset.pairId = item.id;
+                    card.textContent = item.tool;
+                    card.addEventListener('click', () => onToolClick(item.id, card));
+                    toolCol.appendChild(card);
+                });
+
+                updateSandboxStatus();
+            }
+
+            function onObstacleClick(pairId, card) {
+                if (matchedSandboxPairs.has(pairId)) return;
+                document.querySelectorAll('#obstacleCol .sandbox-card.selected').forEach(e => e.classList.remove('selected'));
+                selectedObstacleId = pairId;
+                card.classList.add('selected');
+            }
+
+            function onToolClick(pairId, card) {
+                if (matchedToolIds.has(pairId)) return;
+                if (selectedObstacleId === null) {
+                    sandboxStatus.textContent = '⚠️ 请先在左侧选择一个障眼法';
+                    sandboxStatus.style.color = '#ff6f00';
+                    return;
+                }
+                const obstacleCard = document.querySelector(`#obstacleCol .sandbox-card[data-pair-id="${selectedObstacleId}"]`);
+                if (selectedObstacleId === pairId) {
+                    matchedSandboxPairs.add(pairId);
+                    matchedToolIds.add(pairId);
+                    if (obstacleCard) { obstacleCard.classList.add('matched'); obstacleCard.classList.remove('selected'); }
+                    card.classList.add('matched');
+                    selectedObstacleId = null;
+                    updateSandboxStatus();
+                    if (matchedSandboxPairs.size === sandboxData.length) {
+                        sandboxStatus.textContent = '🎉 全部配对成功！你已具备火眼金睛！';
+                        sandboxStatus.style.color = '#2e7d32';
+                    }
+                } else {
+                    if (obstacleCard) {
+                        obstacleCard.style.borderColor = '#ff1744';
+                        obstacleCard.style.boxShadow = '0 0 16px rgba(255,23,68,0.5)';
+                        setTimeout(() => { obstacleCard.style.borderColor = ''; obstacleCard.style.boxShadow = ''; }, 600);
+                    }
+                    card.style.borderColor = '#ff1744';
+                    card.style.boxShadow = '0 0 16px rgba(255,23,68,0.5)';
+                    setTimeout(() => { card.style.borderColor = ''; card.style.boxShadow = ''; }, 600);
+                    sandboxStatus.textContent = '❌ 配对错误，请重新选择';
+                    sandboxStatus.style.color = '#d32f2f';
+                    selectedObstacleId = null;
+                    document.querySelectorAll('#obstacleCol .sandbox-card.selected').forEach(e => e.classList.remove('selected'));
+                }
+            }
+
+            function updateSandboxStatus() {
+                const matched = matchedSandboxPairs.size;
+                const total = sandboxData.length;
+                if (matched === 0) {
+                    sandboxStatus.textContent = '📋 请先点击左侧障眼法，再点击右侧对应的照妖镜';
+                    sandboxStatus.style.color = 'var(--primary)';
+                } else if (matched < total) {
+                    sandboxStatus.textContent = `🔍 已匹配 ${matched}/${total} 对`;
+                    sandboxStatus.style.color = '#e65100';
+                }
+            }
+
+            btnResetSandbox.addEventListener('click', buildSandbox);
+            buildSandbox();
+        })();
+    </script>
+</body>
+</html>
