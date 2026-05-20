@@ -138,6 +138,8 @@
         .highlight-box { background: linear-gradient(135deg, #fff3cd, #ffeaa7); border-left: 6px solid var(--warning); padding: 2rem; margin: 2rem 0; border-radius: 0 10px 10px 0; }
         .highlight-box h4 { color: #856404; margin-bottom: 1rem; font-size: 1.5rem; }
 
+        hr.divider { margin: 2rem 0; border: none; border-top: 2px dashed #ccc; }
+
         @media (max-width: 768px) {
             body { font-size: 16px; }
             h1 { font-size: 2.2rem; } .section-title { font-size: 1.8rem; }
@@ -164,15 +166,15 @@
             <div class="nav-item active" data-target="introduction"><i class="fas fa-info-circle"></i> 案例背景</div>
             <div class="nav-item" data-target="timeline"><i class="fas fa-history"></i> 造假时间线</div>
             <div class="nav-item" data-target="methods"><i class="fas fa-search"></i> 造假手段</div>
+            <div class="nav-item" data-target="sandbox"><i class="fas fa-eye"></i> 火眼金睛</div>
             <div class="nav-item" data-target="responses"><i class="fas fa-gavel"></i> 应对措施</div>
             <div class="nav-item" data-target="summary"><i class="fas fa-chalkboard-teacher"></i> 案例总结</div>
-            <div class="nav-item" data-target="sandbox"><i class="fas fa-eye"></i> 火眼金睛</div>
             <div class="nav-item" data-target="interactive"><i class="fas fa-puzzle-piece"></i> 互动问答</div>
         </div>
     </nav>
 
     <main class="container">
-        <!-- 案例背景 -->
+        <!-- 案例背景 (已删除虾夷扇贝图片) -->
         <section id="introduction">
             <h2 class="section-title">案例背景</h2>
             <div class="card">
@@ -187,8 +189,6 @@
                         <ul><li><strong>生物资产计量困难：</strong> 存货（如扇贝）在水下，难以准确盘点</li><li><strong>自然风险高：</strong> 受气候、水温、灾害等自然因素影响大</li><li><strong>成本核算复杂：</strong> 饲料、人工、海域使用费等成本分摊困难</li><li><strong>收入确认时点：</strong> 捕捞时间不确定，收入确认时点难以精确</li></ul>
                     </div>
                 </div>
-
-                <img src="https://via.placeholder.com/600x300/1a6fb0/ffffff?text=虾夷扇贝" alt="虾夷扇贝" class="scallop-img">
 
                 <h3 style="margin-top:2rem;"><i class="fas fa-chart-line"></i> 最新进展（2022-2024年）</h3>
                 <div class="stats-container">
@@ -222,28 +222,46 @@
                 <div class="method-card"><div class="method-icon">3</div><div class="method-content"><h4>利用自然灾害借口</h4><p>多次以"冷水团"、"饵料短缺"等自然灾害为由，掩盖实际经营问题和财务造假。</p></div></div>
                 <div class="method-card"><div class="method-icon">4</div><div class="method-content"><h4>跨期调节利润</h4><p>通过在不同会计期间调节成本和收入，实现利润的跨期转移，满足业绩对赌或避免ST。</p></div></div>
 
-                <div class="highlight-sublime regtech">
-                    <h4><i class="fas fa-satellite"></i> 【案例思考】监管科技（RegTech）的实战应用</h4>
-                    <p><strong>调查细节：</strong>证监会运用<strong style="font-size:1.2rem;">卫星定位技术</strong>，还原采捕船真实航行轨迹，发现账面记录与实际情况严重不符。这一技术手段成为突破案件的关键。</p>
-                    <p style="margin-top:10px;"><strong style="color:#6a1b9a;">📊 案例启示：</strong>这就是<strong style="font-size:1.15rem;">“监管科技（RegTech）”</strong>的典型应用，体现了会计审计正向<strong style="font-size:1.15rem;">“大数据+人工智能+卫星遥感”</strong>方向转型。未来的会计人才不仅要懂账本，更要懂数据技术。</p>
+                <div class="interactive-question">
+                    <p><i class="fas fa-question-circle"></i> <strong>思考问题：</strong> 作为会计师，如何识别和防范类似獐子岛的财务造假？</p>
+                    <button class="btn" onclick="toggleAnswer('answer2')">查看解析</button>
+                    <div id="answer2" class="answer"><p>识别和防范类似财务造假的方法：</p><ul><li><strong>加强存货监盘：</strong> 对特殊存货（如水产品）采用专家协助、技术手段等方式加强监盘</li><li><strong>分析异常波动：</strong> 关注与行业趋势不符的财务数据异常波动</li><li><strong>核实业务实质：</strong> 深入了解企业业务模式，核实业务数据的合理性</li><li><strong>关注关联交易：</strong> 警惕通过关联交易操纵利润的行为</li><li><strong>保持职业怀疑：</strong> 对管理层解释保持合理怀疑，获取充分适当审计证据</li></ul></div>
                 </div>
+            </div>
+        </section>
 
+        <!-- 火眼金睛模块 (放在造假手段之后，包含调整顺序与合并后的案例思考) -->
+        <section id="sandbox">
+            <h2 class="section-title">火眼金睛 · 决策沙盘</h2>
+            <div class="card">
+                <h3><i class="fas fa-eye"></i> 障眼法 vs 照妖镜</h3>
+                <p style="margin-bottom:1.5rem;">左边是獐子岛使用的<strong style="color:#b71c1c;">“障眼法”</strong>（造假手段），右边是我们会计人手中的<strong style="color:#1b5e20;">“照妖镜”</strong>（识破方法）。</p>
+
+                <div class="sandbox-area" id="sandboxArea">
+                    <div class="sandbox-col" id="obstacleCol">
+                        <div class="sandbox-col-label obstacle"><i class="fas fa-mask"></i> 🕵️ 障眼法</div>
+                    </div>
+                    <div class="sandbox-col" id="toolCol">
+                        <div class="sandbox-col-label tool"><i class="fas fa-search"></i> 🔍 照妖镜</div>
+                    </div>
+                </div>
+                <div class="sandbox-status" id="sandboxStatus">📋 请先点击左侧障眼法，再点击右侧对应的照妖镜</div>
+                <button class="btn btn-secondary" id="btnResetSandbox" style="margin-top:16px;">🔄 重新配对</button>
+
+                <hr class="divider">
+                
+                <!-- 1. 法律高压线（置前） -->
                 <div class="highlight-sublime law">
                     <h4><i class="fas fa-gavel"></i> 【案例思考】从行政处罚到刑事追责——法律高压线</h4>
                     <p><strong>判决结果：</strong>原董事长吴厚刚以违规披露重要信息罪、诈骗罪、串通投标罪等<strong style="font-size:1.2rem;">数罪并罚，决定执行有期徒刑十五年</strong>，并处罚金92万元。</p>
                     <p style="margin-top:10px;"><strong style="color:#b71c1c;">⚖️ 案例启示：</strong>此案标志着我国资本市场监管从过去的<strong style="font-size:1.15rem;">行政处罚为主</strong>发展到现在的<strong style="font-size:1.15rem;">刑事犯罪全面追责</strong>。会计职业道德不仅是<strong style="font-size:1.15rem;">“道德红线”</strong>，更是<strong style="font-size:1.15rem;">“法律高压线”</strong>，触碰即可能面临牢狱之灾。</p>
                 </div>
 
+                <!-- 2. 监管科技 + 新质生产力合并内容 -->
                 <div class="highlight-sublime newquality">
-                    <h4><i class="fas fa-microchip"></i> 【案例思考】新质生产力与会计审计转型</h4>
-                    <p>传统的“人海战术”盘点已经落后，<strong style="font-size:1.2rem;">“卫星+大数据”的审计模式是未来的方向。</strong></p>
-                    <p style="margin-top:10px;"><strong style="color:#004d40;">🚀 案例启示：</strong>随着<strong style="font-size:1.15rem;">新质生产力</strong>的发展，会计行业正在发生深刻变革。未来的会计师不仅是记账员，更是<strong style="font-size:1.15rem;">数据分析师、风险预警师</strong>。掌握大数据、人工智能、遥感等新技术，将成为会计人才的核心竞争力。</p>
-                </div>
-
-                <div class="interactive-question">
-                    <p><i class="fas fa-question-circle"></i> <strong>思考问题：</strong> 作为会计师，如何识别和防范类似獐子岛的财务造假？</p>
-                    <button class="btn" onclick="toggleAnswer('answer2')">查看解析</button>
-                    <div id="answer2" class="answer"><p>识别和防范类似财务造假的方法：</p><ul><li><strong>加强存货监盘：</strong> 对特殊存货（如水产品）采用专家协助、技术手段等方式加强监盘</li><li><strong>分析异常波动：</strong> 关注与行业趋势不符的财务数据异常波动</li><li><strong>核实业务实质：</strong> 深入了解企业业务模式，核实业务数据的合理性</li><li><strong>关注关联交易：</strong> 警惕通过关联交易操纵利润的行为</li><li><strong>保持职业怀疑：</strong> 对管理层解释保持合理怀疑，获取充分适当审计证据</li></ul></div>
+                    <h4><i class="fas fa-microchip"></i> 【案例思考】监管科技与新质生产力——会计审计的转型方向</h4>
+                    <p><strong>调查细节：</strong>证监会运用<strong style="font-size:1.2rem;">卫星定位技术</strong>还原采捕船真实航行轨迹，这一技术手段成为突破案件的关键。这就是<strong style="font-size:1.15rem;">“监管科技（RegTech）”</strong>的典型应用。</p>
+                    <p style="margin-top:10px;"><strong style="color:#004d40;">🚀 案例启示：</strong>随着<strong style="font-size:1.15rem;">新质生产力</strong>的发展，会计行业正在发生深刻变革。未来的会计审计正向<strong style="font-size:1.15rem;">“大数据+人工智能+卫星遥感”</strong>方向转型。未来的会计师不仅是记账员，更是<strong style="font-size:1.15rem;">数据分析师、风险预警师</strong>，掌握新技术将成为核心竞争力。</p>
                 </div>
             </div>
         </section>
@@ -275,26 +293,6 @@
                     <div class="principle"><i class="fas fa-clipboard-check"></i><h3>坚持准则，守责敬业</h3><p>会计人员应当严格遵守会计准则和会计制度，勤勉尽责，不断提高专业能力，为信息使用者提供高质量的会计信息。</p></div>
                 </div>
                 <div class="highlight-box"><h4><i class="fas fa-user-graduate"></i> 对会计学子的特别启示</h4><p>作为未来会计行业的从业者，獐子岛案例提醒我们：</p><ul><li><strong>职业道德不是空话</strong>，而是职业生涯的"护身符"</li><li><strong>技术发展正在改变审计手段</strong>，卫星定位、大数据分析成为发现财务造假的新工具</li><li><strong>法律追责日趋严格</strong>，从过去的行政处罚发展到现在的刑事犯罪全面追责</li></ul></div>
-            </div>
-        </section>
-
-        <!-- 火眼金睛 决策沙盘 -->
-        <section id="sandbox">
-            <h2 class="section-title">火眼金睛 · 决策沙盘</h2>
-            <div class="card">
-                <h3><i class="fas fa-eye"></i> 障眼法 vs 照妖镜</h3>
-                <p style="margin-bottom:1.5rem;">左边是獐子岛使用的<strong style="color:#b71c1c;">“障眼法”</strong>（造假手段），右边是我们会计人手中的<strong style="color:#1b5e20;">“照妖镜”</strong>（识破方法）。</p>
-
-                <div class="sandbox-area" id="sandboxArea">
-                    <div class="sandbox-col" id="obstacleCol">
-                        <div class="sandbox-col-label obstacle"><i class="fas fa-mask"></i> 🕵️ 障眼法</div>
-                    </div>
-                    <div class="sandbox-col" id="toolCol">
-                        <div class="sandbox-col-label tool"><i class="fas fa-search"></i> 🔍 照妖镜</div>
-                    </div>
-                </div>
-                <div class="sandbox-status" id="sandboxStatus">📋 请先点击左侧障眼法，再点击右侧对应的照妖镜</div>
-                <button class="btn btn-secondary" id="btnResetSandbox" style="margin-top:16px;">🔄 重新配对</button>
             </div>
         </section>
 
